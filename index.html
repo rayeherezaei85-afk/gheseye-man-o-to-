@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8d9ed">
+  <title>قصه من و تو ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header class="hero">
+    <div class="heart">💗</div>
+    <h1>قصه من و تو</h1>
+    <h2>من و پلنگ صورتیم</h2>
+    <p>دو قلب، یک قصه، هزار خاطره...</p>
+    <div class="counter">
+      <p>شروع عشق ما: ۲۳ دی ۱۴۰۱</p>
+      <h3 id="days-count">در حال محاسبه...</h3>
+      <p>و این قصه هنوز ادامه داره ❤️</p>
+    </div>
+  </header>
+
+  <section id="login-section" class="panel">
+    <h2>💌 ورود به دنیای دونفره‌مون</h2>
+    <p>با حساب کاربری خودت وارد شو.</p>
+    <label for="email">ایمیل</label>
+    <input id="email" type="email" placeholder="ایمیل خودت">
+    <label for="password">رمز عبور</label>
+    <input id="password" type="password" placeholder="رمز عبور">
+    <button id="login-btn" class="main-btn">ورود به قصه‌مون ❤️</button>
+    <p id="auth-message" class="status"></p>
+  </section>
+
+  <section id="app-section" hidden>
+    <div class="welcome panel">
+      <div>
+        <h2 id="welcome-text">سلام عزیز دلم 💕</h2>
+        <p>خوش اومدی به دنیای دونفره‌مون</p>
+      </div>
+      <button id="logout-btn" class="small-btn">خروج</button>
+    </div>
+
+    <nav class="menu" id="main-menu">
+      <button data-section="diary">📖 دفتر احساسات</button>
+      <button data-section="sorry">💌 اتاق آشتی</button>
+      <button data-section="wheel">🎁 گردونه عشق</button>
+      <button data-section="gallery">🖼️ گالری خاطرات</button>
+    </nav>
+
+    <section id="diary" class="panel app-page" hidden>
+      <button class="back-btn">← بازگشت</button>
+      <h2>📖 دفتر احساسات ما</h2>
+      <p class="intro">هر روز از حال دلت بنویس. نوشته‌ها برای هر دومون قابل دیدنه. ❤️</p>
+      <div class="feeling-box">
+        <h3 id="feeling-owner">احساسات امروز من</h3>
+        <textarea id="feeling-text" placeholder="امروز چه حسی داشتی؟"></textarea>
+        <button id="save-feeling" class="main-btn">ثبت احساسات من 💗</button>
+        <p id="feeling-status" class="status"></p>
+      </div>
+      <h3>نوشته‌های هر دوی ما 💞</h3>
+      <div id="diary-list" class="entries-list"></div>
+    </section>
+
+    <section id="sorry" class="panel app-page" hidden>
+      <button class="back-btn">← بازگشت</button>
+      <h2>💌 اتاق آشتی</h2>
+      <p class="intro">یکی از پیام‌های عاشقانه رو انتخاب کن و برای عشقت بفرست. 🥺</p>
+      <label for="sorry-select">انتخاب پیام:</label>
+      <select id="sorry-select"></select>
+      <div id="sorry-preview" class="message-preview"></div>
+      <button id="send-sorry" class="main-btn">فرستادن برای عشقم ❤️</button>
+      <p id="sorry-status" class="status"></p>
+      <h3>پیام‌هایی که برای من فرستاده شده 💕</h3>
+      <div id="received-sorry" class="entries-list"></div>
+      <h3>پیام‌هایی که من فرستادم 💌</h3>
+      <div id="sent-sorry" class="entries-list"></div>
+    </section>
+
+    <section id="wheel" class="panel app-page" hidden>
+      <button class="back-btn">← بازگشت</button>
+      <h2>🎁 گردونه عشق</h2>
+      <p class="intro">هر کدومتون روزی یک بار می‌تونین گردونه رو بچرخونین. 😍</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="prize-wheel" width="600" height="600"></canvas>
+        <div class="wheel-center">❤️</div>
+      </div>
+      <button id="spin-wheel" class="main-btn">بچرخونش عشقم! 💞</button>
+      <h3 id="wheel-result" class="wheel-result"></h3>
+      <p id="wheel-status" class="status"></p>
+      <h3>نتیجه‌های گردونه برای هر دومون 🎀</h3>
+      <div id="wheel-history" class="entries-list"></div>
+    </section>
+
+    <section id="gallery" class="panel app-page" hidden>
+      <button class="back-btn">← بازگشت</button>
+      <h2>🖼️ گالری خاطرات</h2>
+      <p class="intro">عکس‌ها و خاطرات قشنگتون رو اینجا با هم ثبت کنین. 💗</p>
+      <div class="memory-box">
+        <h3>نوشتن یک خاطره یا پیام عاشقانه 💌</h3>
+        <textarea id="memory-text" placeholder="از یه خاطره قشنگمون بنویس..."></textarea>
+        <button id="save-memory" class="main-btn">ثبت خاطره ❤️</button>
+        <p id="memory-status" class="status"></p>
+      </div>
+      <div class="memory-box">
+        <h3>اضافه کردن عکس 📸</h3>
+        <label for="photo">انتخاب عکس:</label>
+        <input id="photo" type="file" accept="image/*">
+        <input id="photo-caption" type="text" placeholder="توضیح کوتاه برای عکس...">
+        <button id="upload-photo" class="main-btn">اضافه کردن عکس 💗</button>
+        <p id="photo-status" class="status"></p>
+      </div>
+      <h3>خاطرات مشترک ما 💞</h3>
+      <div id="gallery-list" class="gallery-grid"></div>
+    </section>
+  </section>
+
+  <footer>ساخته شده با عشق برای من و تو ❤️</footer>
+</main>
+
+<div id="app-dialog" class="dialog-overlay" hidden>
+  <div class="dialog-box">
+    <div class="dialog-heart">💗</div>
+    <p id="dialog-message"></p>
+    <div class="dialog-actions">
+      <button id="dialog-ok" class="main-btn">باشه ❤️</button>
+      <button id="dialog-cancel" class="small-btn" hidden>لغو</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script src="script.js"></script>
+</body>
+</html>
